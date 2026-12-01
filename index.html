@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的视频</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+      background: #111;
+      color: #eee;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    h1 { font-size: 1.4rem; font-weight: 600; }
+    .player {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background: #000;
+    }
+    /* 大播放按钮：点一下就带声音播放 */
+    #playBtn {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 88px;
+      height: 88px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+    }
+    #playBtn:hover { background: rgba(0, 0, 0, 0.8); }
+    #playBtn.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>我的视频</h1>
+
+  <div class="player">
+    <!-- 把 video.mp4 换成你的视频文件名（和 index.html 放在同一个仓库里） -->
+    <video id="v" controls playsinline preload="metadata" poster="">
+      <source src="video.mp4" type="video/mp4">
+      你的浏览器不支持播放此视频。
+    </video>
+    <button id="playBtn" aria-label="播放">▶</button>
+  </div>
+
+  <script>
+    const v = document.getElementById('v');
+    const btn = document.getElementById('playBtn');
+
+    // 用户点击后播放 —— 这样浏览器允许有声音
+    btn.addEventListener('click', () => {
+      v.muted = false;
+      v.volume = 1;
+      v.play();
+    });
+    v.addEventListener('play',  () => btn.classList.add('hidden'));
+    v.addEventListener('pause', () => btn.classList.remove('hidden'));
+    v.addEventListener('ended', () => btn.classList.remove('hidden'));
+  </script>
+</body>
+</html>
